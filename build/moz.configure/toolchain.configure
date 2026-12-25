@@ -2449,10 +2449,11 @@ set_define(
 set_define("_LIBCPP_REMOVE_TRANSITIVE_INCLUDES", True, when=using_libcxx)
 
 
-@depends(target, build_environment)
-def visibility_flags(target, env):
+@depends(target, build_environment,
+         try_compile(language="C++", includes=["new"], body="#ifndef _LIBCPP_VERSION\n#error 1\n#endif"))
+def visibility_flags(target, env, using_libcxx):
     if target.os != "WINNT":
-        if target.kernel in ("Darwin", "FreeBSD", "OpenBSD"):
+        if using_libcxx:
             return ("-fvisibility=hidden", "-fvisibility-inlines-hidden")
         return (
             "-I%s/system_wrappers" % os.path.join(env.dist),
