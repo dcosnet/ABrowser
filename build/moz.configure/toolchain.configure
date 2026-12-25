@@ -3001,7 +3001,7 @@ def security_hardening_cflags(
         # Also, undefine it before defining it just in case a distro adds it, see Bug 1418398
         if compiler_is_gccish and optimize and not asan:
             flags.append("-U_FORTIFY_SOURCE")
-            flags.append("-D_FORTIFY_SOURCE=2")
+            flags.append("-D_FORTIFY_SOURCE=3")
 
         # fstack-protector ------------------------------------
         # Enable only if hardening is not disabled and ASAN is
