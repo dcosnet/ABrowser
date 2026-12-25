@@ -1306,6 +1306,11 @@ class TrustPanel {
   }
 
   async #hasMonitorAccount() {
+    // ABrowser: no Mozilla accounts and no sync service to ask (UIState is
+    // compiled out with MOZ_SERVICES_SYNC), so never a Monitor account
+    if (!AppConstants.MOZ_SERVICES_SYNC) {
+      return false;
+    }
     const state = UIState.get();
     if (state.status !== UIState.STATUS_SIGNED_IN) {
       return false;
