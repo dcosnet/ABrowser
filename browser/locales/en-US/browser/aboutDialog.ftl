@@ -78,7 +78,10 @@ aboutdialog-submit-feedback = Submit Feedback
 
 community-exp = <label data-l10n-name="community-exp-mozillaLink">{ -vendor-short-name }</label> is a <label data-l10n-name="community-exp-creditsLink">global community</label> working together to keep the Web open, public and accessible to all.
 
-community-2 = { -brand-short-name } is designed by <label data-l10n-name="community-mozillaLink">{ -vendor-short-name }</label>, a <label data-l10n-name="community-creditsLink">global community</label> working together to keep the Web open, public and accessible to all.
+community-2 = { -brand-short-name } is built from { -brand-product-name }, made by <label data-l10n-name="community-mozillaLink">{ -vendor-short-name }</label>, a <label data-l10n-name="community-creditsLink">global community</label> working together to keep the Web open, public and accessible to all.
+
+# What ABrowser leaves out (shown above the community line)
+abrowser-about-quiet = { -brand-short-name } is { -brand-product-name } stripped down hard and ghosted as far as it will go. It carries no telemetry or data reporting, no Wi-Fi scanning code, network location switched off, and no accounts, Sync, studies, crash reporter, sponsored content or AI features. It opens no connections of its own and has no search engine: nothing leaves your machine until you open a page, and words typed in the address bar are never sent to a search service.
 
 helpus = Want to help? <label data-l10n-name="helpus-donateLink">Make a donation</label> or <label data-l10n-name="helpus-getInvolvedLink">get involved!</label>
 
