@@ -3395,7 +3395,9 @@ export const SearchService = new (class SearchService {
     }
     // We tried out best but something went very wrong.
     if (!newDefault) {
-      lazy.logConsole.error("Could not find a replacement default engine.");
+      if (this._engines.size) {
+        lazy.logConsole.error("Could not find a replacement default engine.");
+      }
       return null;
     }
 
@@ -3589,7 +3591,11 @@ export const SearchService = new (class SearchService {
       // The defaultEngine getter will throw if there's no engine at all,
       // which shouldn't happen unless an add-on or a test deleted all of them.
       // Our preferences UI doesn't let users do that.
-      lazy.logConsole.error("getEngineInfo: No default engine");
+      if (this._engines.size) {
+        lazy.logConsole.error("getEngineInfo: No default engine");
+      } else {
+        lazy.logConsole.debug("getEngineInfo: no engines installed");
+      }
       return {
         providerId: "NONE",
         partnerCode: "NONE",

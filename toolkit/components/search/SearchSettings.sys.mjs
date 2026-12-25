@@ -357,9 +357,9 @@ export class SearchSettings {
     this.#settings = settings;
 
     try {
-      if (!settings.engines.length) {
-        throw new Error("cannot write without any engine.");
-      }
+      // Upstream refuses to write a list without engines. ABrowser ships
+      // none, so an empty list is the normal state, and it has to be saved:
+      // otherwise an engine the user added and removed comes back on restart.
 
       if (this.isCurrentAndCachedSettingsEqual()) {
         lazy.logConsole.debug(
