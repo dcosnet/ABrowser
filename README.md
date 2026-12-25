@@ -30,6 +30,12 @@ Remote Settings being off means the blocklists and certificate data come from
 the copies built into the release, and they stay at release-day state.
 Certificates of the sites you visit are still checked over OCSP.
 
+## Releases
+
+ABrowser does not follow Firefox's release schedule and gets none of its
+update pushes; it has no updater. For now each build is brought up to a new
+Firefox release by hand, so it can trail the newest Firefox.
+
 ## Branches
 
 - `upstream`: the Firefox source tarball exactly as Mozilla released it, one

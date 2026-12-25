@@ -82,6 +82,7 @@ community-2 = { -brand-short-name } is built from { -brand-product-name }, made 
 
 # What ABrowser leaves out (shown above the community line)
 abrowser-about-quiet = { -brand-short-name } is { -brand-product-name } stripped down hard and ghosted as far as it will go. It carries no telemetry or data reporting, no Wi-Fi scanning code, network location switched off, and no accounts, Sync, studies, crash reporter, sponsored content or AI features. It opens no connections of its own and has no search engine: nothing leaves your machine until you open a page, and words typed in the address bar are never sent to a search service.
+abrowser-about-builds = { -brand-short-name } does not follow { -brand-product-name }’s release schedule or receive its update pushes. For now each build is brought up to date by hand, so it can trail the newest { -brand-product-name } release.
 
 helpus = Want to help? <label data-l10n-name="helpus-donateLink">Make a donation</label> or <label data-l10n-name="helpus-getInvolvedLink">get involved!</label>
 
