@@ -259,7 +259,7 @@
           engine = await lazy.SearchService.getDefault();
         }
       }
-      this.#currentEngineName = engine.name;
+      this.#currentEngineName = engine?.name ?? "";
 
       let uri = await engine.getIconURL();
 

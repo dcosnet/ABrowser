@@ -349,8 +349,14 @@ class SearchUtils {
   #orderEnginesForAliases(engines) {
     let orderedEngines = new Set();
 
-    orderedEngines.add(lazy.SearchService.defaultEngine);
-    orderedEngines.add(lazy.SearchService.defaultPrivateEngine);
+    for (let engine of [
+      lazy.SearchService.defaultEngine,
+      lazy.SearchService.defaultPrivateEngine,
+    ]) {
+      if (engine) {
+        orderedEngines.add(engine);
+      }
+    }
 
     // Now add the application provided engines. Generally if there's a duplicate
     // within these, it will be because the duplicate was added by an add-on or

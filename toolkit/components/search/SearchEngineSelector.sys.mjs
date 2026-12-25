@@ -270,9 +270,11 @@ export class SearchEngineSelector {
         refinedSearchConfig.appDefaultEngineId =
           refinedSearchConfig.engines[0].identifier;
       } else {
-        throw new Error(
-          "Could not find any engines in the filtered configuration"
-        );
+        // No engines in the configuration (ABrowser ships none): there is
+        // no application default either. The search service supports this;
+        // defaultEngine is then null until the user adds an engine.
+        refinedSearchConfig.appDefaultEngineId = null;
+        refinedSearchConfig.appPrivateDefaultEngineId = null;
       }
     }
     if (lazy.SearchUtils.loggingEnabled) {

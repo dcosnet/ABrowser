@@ -70,10 +70,8 @@ const DEFAULT_SITES_OVERRIDE_PREF =
 const DEFAULT_SITES_EXPERIMENTS_PREF_BRANCH = "browser.topsites.experiment.";
 
 function getShortHostnameForCurrentSearch() {
-  const url = lazy.NewTabUtils.shortHostname(
-    lazy.SearchService.defaultEngine.searchUrlDomain
-  );
-  return url;
+  const engine = lazy.SearchService.defaultEngine;
+  return engine ? lazy.NewTabUtils.shortHostname(engine.searchUrlDomain) : "";
 }
 
 class _TopSites {

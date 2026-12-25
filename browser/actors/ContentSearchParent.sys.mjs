@@ -633,6 +633,11 @@ export let ContentSearch = {
     let engine = usePrivate
       ? await lazy.SearchService.getDefaultPrivate()
       : await lazy.SearchService.getDefault();
+    if (!engine) {
+      // No search engine installed; the content search UI shows its
+      // "Search or enter address" form and hands text to the address bar.
+      return null;
+    }
     return {
       name: engine.name,
       iconData: await this._getEngineIconURL(engine),

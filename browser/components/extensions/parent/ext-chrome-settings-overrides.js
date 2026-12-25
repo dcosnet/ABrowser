@@ -348,7 +348,7 @@ this.chrome_settings_overrides = class extends ExtensionAPI {
     // Don't ask if it is already the current engine
     let engine = SearchService.getEngineByName(engineName);
     let defaultEngine = await SearchService.getDefault();
-    if (defaultEngine.name == engine.name) {
+    if (defaultEngine?.name == engine.name) {
       return;
     }
     // Ensures the setting exists and is disabled.  If the
@@ -465,7 +465,7 @@ this.chrome_settings_overrides = class extends ExtensionAPI {
       // and the current engine actually set.
       if (
         control === "controlled_by_this_extension" &&
-        SearchService.defaultEngine.name !== engineName
+        SearchService.defaultEngine?.name !== engineName
       ) {
         // Check for and fix any inconsistency between the extensions settings storage
         // and the current engine actually set.  If settings claims the extension is default
@@ -476,7 +476,7 @@ this.chrome_settings_overrides = class extends ExtensionAPI {
           DEFAULT_SEARCH_SETTING_NAME
         );
         for (const setting of allSettings) {
-          if (setting.value !== SearchService.defaultEngine.name) {
+          if (setting.value !== SearchService.defaultEngine?.name) {
             await ExtensionSettingsStore.disable(
               setting.id,
               DEFAULT_SEARCH_STORE_TYPE,

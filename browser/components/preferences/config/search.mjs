@@ -167,11 +167,8 @@ Preferences.addSetting(
   createSearchEngineConfig({
     settingId: "defaultEngineNormal",
     getEngine: async () => {
-      let engine = await lazy.SearchService.getDefault();
-      if (!engine) {
-        throw new Error("Unable to get default engine.");
-      }
-      return engine;
+      // null when no search engine is installed
+      return lazy.SearchService.getDefault();
     },
     setEngine: async id => {
       let engine = lazy.SearchService.getEngineById(id);
@@ -245,11 +242,8 @@ Preferences.addSetting(
   createSearchEngineConfig({
     settingId: "defaultPrivateEngine",
     getEngine: async () => {
-      let engine = await lazy.SearchService.getDefaultPrivate();
-      if (!engine) {
-        throw new Error("Unable to get default private engine.");
-      }
-      return engine;
+      // null when no search engine is installed
+      return lazy.SearchService.getDefaultPrivate();
     },
     setEngine: async id => {
       let engine = lazy.SearchService.getEngineById(id);

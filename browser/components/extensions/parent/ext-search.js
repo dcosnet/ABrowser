@@ -61,7 +61,7 @@ this.search = class extends ExtensionAPI {
 
               return {
                 name: engine.name,
-                isDefault: engine.name === defaultEngine.name,
+                isDefault: engine.name === defaultEngine?.name,
                 alias: engine.alias || undefined,
                 favIconUrl,
               };

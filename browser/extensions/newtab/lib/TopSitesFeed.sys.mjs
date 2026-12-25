@@ -219,9 +219,8 @@ function countOrganicSlots(numItems, pinned, sponsored) {
 }
 
 function getShortHostnameForCurrentSearch() {
-  return lazy.NewTabUtils.shortHostname(
-    lazy.SearchService.defaultEngine.searchUrlDomain
-  );
+  const engine = lazy.SearchService.defaultEngine;
+  return engine ? lazy.NewTabUtils.shortHostname(engine.searchUrlDomain) : "";
 }
 
 class TopSitesTelemetry {

@@ -139,11 +139,13 @@ export class AboutPrivateBrowsingParent extends JSWindowActorParent {
         if (shownTimes >= lazy.MAX_SEARCH_BANNER_SHOW_COUNT) {
           return null;
         }
-        Services.prefs.setIntPref(SHOWN_PREF, shownTimes + 1);
-        return new Promise(resolve => {
-          lazy.SearchService.getDefaultPrivate().then(engine => {
-            resolve(engine.name);
-          });
+        return lazy.SearchService.getDefaultPrivate().then(engine => {
+          if (!engine) {
+            // No search engine installed: no banner about one.
+            return null;
+          }
+          Services.prefs.setIntPref(SHOWN_PREF, shownTimes + 1);
+          return engine.name;
         });
       }
       case "SearchBannerDismissed": {

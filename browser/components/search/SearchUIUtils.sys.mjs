@@ -445,6 +445,10 @@ export var SearchUIUtils = {
         ? await lazy.SearchService.getDefaultPrivate()
         : await lazy.SearchService.getDefault();
     }
+    if (!engine) {
+      // No search engine installed: nothing to search with.
+      return;
+    }
 
     let submission = engine.getSubmission(searchText, searchUrlType, sapSource);
 

@@ -86,7 +86,7 @@ class ContentSearchHandoffUIController {
 
     // We only show the engines icon for config engines, otherwise show
     // a default. xref https://bugzilla.mozilla.org/show_bug.cgi?id=1449338#c19
-    if (!engine.isConfigEngine) {
+    if (!engine?.isConfigEngine) {
       this._engineIcon = "chrome://global/skin/icons/search-glass.svg";
     } else if (engine.iconData) {
       this._engineIcon = this._getFaviconURIFromIconData(engine.iconData);
@@ -266,6 +266,10 @@ window.ContentSearchUIController = (function () {
     set defaultEngine(engine) {
       if (this._defaultEngine && this._defaultEngine.icon) {
         URL.revokeObjectURL(this._defaultEngine.icon);
+      }
+      if (!engine) {
+        this._defaultEngine = null;
+        return;
       }
       let icon;
       if (engine.iconData) {
@@ -823,9 +827,10 @@ window.ContentSearchUIController = (function () {
 
       // No point updating the default engine (and the header) if there's no change.
       if (
-        this.defaultEngine &&
-        this.defaultEngine.name == currentEngine.name &&
-        this.defaultEngine.icon == currentEngine.icon
+        this.defaultEngine == currentEngine ||
+        (this.defaultEngine &&
+          this.defaultEngine.name == currentEngine?.name &&
+          this.defaultEngine.icon == currentEngine?.icon)
       ) {
         return;
       }

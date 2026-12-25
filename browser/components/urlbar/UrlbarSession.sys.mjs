@@ -558,7 +558,7 @@ export class UrlbarSession {
     let { metric, eventInfo } = built;
     eventInfo.sap = sap;
     eventInfo.search_engine_default_id =
-      lazy.SearchService.defaultEngine.telemetryId;
+      lazy.SearchService.defaultEngine?.telemetryId;
     if (metric === "engagement" || metric === "abandonment") {
       eventInfo.available_semantic_sources =
         this.#getAvailableSemanticSources().join();

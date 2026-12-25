@@ -374,7 +374,7 @@ export class SearchOneOffs {
 
     let currentEngineNameToIgnore;
     if (!this.getAttribute("includecurrentengine")) {
-      currentEngineNameToIgnore = defaultEngine.name;
+      currentEngineNameToIgnore = defaultEngine?.name;
     }
 
     let engines = (await lazy.SearchService.getVisibleEngines()).filter(e => {

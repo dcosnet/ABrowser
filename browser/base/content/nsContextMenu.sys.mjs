@@ -2870,8 +2870,8 @@ export class nsContextMenu {
 
     const { gNavigatorBundle } = this.window;
     // format "Search <engine> for <selection>" string to show in menu
-    let engineName = lazy.SearchService.defaultEngine.name;
-    let privateEngineName = lazy.SearchService.defaultPrivateEngine.name;
+    let engineName = lazy.SearchService.defaultEngine?.name;
+    let privateEngineName = lazy.SearchService.defaultPrivateEngine?.name;
     if (!menuItem.hidden) {
       const docIsPrivate = lazy.PrivateBrowsingUtils.isBrowserPrivate(
         this.browser
