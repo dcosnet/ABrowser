@@ -1,0 +1,51 @@
+#
+# ABrowser: Firefox source, renamed, stripped of debug/telemetry/wifi/feedback
+# code, local-only profile, hardened.  Spell-dependent options are appended
+# by PRE_BUILD and BUILD.
+#
+mk_add_options MOZ_CO_PROJECT=browser
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/abrowser-build
+
+# no telemetry reporting compiled in
+unset MOZ_TELEMETRY_REPORTING
+
+ac_add_options --enable-application=browser
+ac_add_options --prefix=${INSTALL_ROOT}/usr
+ac_add_options --enable-release
+ac_add_options --enable-optimize="${CXXFLAGS} -fno-fast-math"
+ac_add_options --enable-rust-simd
+ac_add_options --without-wasm-sandboxed-libraries
+ac_add_options --with-unsigned-addon-scopes=app,system
+ac_add_options --with-distribution-id=org.sourcemage.abrowser
+
+# --- name / branding / profile location ---------------------------------------
+ac_add_options --with-branding=browser/branding/abrowser
+ac_add_options --with-app-name=abrowser
+ac_add_options --with-app-basename=ABrowser
+ac_add_options --with-user-appdir=.abrowser
+
+# --- no debug code ----------------------------------------------------------
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-debug-js-modules
+ac_add_options --enable-strip
+ac_add_options --enable-install-strip
+ac_add_options --disable-profiling
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+# Marionette + Remote Agent (WebDriver BiDi / CDP remote control)
+ac_add_options --disable-webdriver
+
+# --- no wifi scanning ---------------------------------------------------------
+ac_add_options --disable-necko-wifi
+
+# --- local only -------------------------------------------------------------
+ac_add_options --disable-updater
+ac_add_options --disable-system-extension-dirs
+ac_add_options --disable-eme
+
+# --- hardening (MOZ_HARDENING_CFLAGS: _FORTIFY_SOURCE=3 (patched in PRE_BUILD),
+#     -fstack-protector-strong, -fstack-clash-protection; STL: _GLIBCXX_ASSERTIONS)
+ac_add_options --enable-hardening
+ac_add_options --enable-stl-hardening
+ac_add_options --enable-sandbox

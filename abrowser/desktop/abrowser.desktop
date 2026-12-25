@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=ABrowser
+GenericName=Web Browser
+Comment=Local-only web browser
+Exec=abrowser %u
+Icon=abrowser
+Terminal=false
+Type=Application
+StartupWMClass=abrowser
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
