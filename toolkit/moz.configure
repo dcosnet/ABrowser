@@ -2920,7 +2920,7 @@ with only_when(requires_wasm_sandboxing & compile_environment):
     def wasi_sysroot_flags(wasi_sysroot):
         if wasi_sysroot:
             log.info("Using wasi sysroot in %s", wasi_sysroot)
-            return ["--sysroot=%s" % wasi_sysroot]
+            return ["--sysroot=%s" % wasi_sysroot, "-nodefaultlibs", "-lc", "-lwasi-emulated-process-clocks", "-isystem", "%s/include/wasm32-wasip1/noeh/c++/v1" % wasi_sysroot, "%s/lib/wasm32-wasip1/noeh/libc++.a" % wasi_sysroot, "%s/lib/wasm32-wasip1/noeh/libc++abi.a" % wasi_sysroot, "%%PORTAGE_WORKDIR%%/wasi-sdk-%%WASI_SDK_VER%%-%%WASI_ARCH%%-linux/lib/clang/%%WASI_SDK_LLVM_VER%%/lib/wasm32-unknown-wasip1/libclang_rt.builtins.a"]
         return []
 
     def wasm_compiler_with_flags(compiler, sysroot_flags):
