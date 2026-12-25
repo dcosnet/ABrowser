@@ -5,6 +5,7 @@
 #ifndef mozilla_ipc_SharedMemoryHandle_h
 #define mozilla_ipc_SharedMemoryHandle_h
 
+#include <cstdint>
 #include <utility>
 
 #include "mozilla/UniquePtrExtensions.h"
