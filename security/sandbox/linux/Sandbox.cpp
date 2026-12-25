@@ -18,9 +18,7 @@
 #include <sys/syscall.h>
 #include <sys/time.h>
 #include <unistd.h>
-#ifdef NIGHTLY_BUILD
-#  include <dlfcn.h>
-#endif
+#include <dlfcn.h>
 
 #include "LinuxSched.h"
 #include "SandboxBrokerClient.h"
@@ -771,6 +769,7 @@ void SetMediaPluginSandbox(const char* aFilePath) {
   files->Add("/proc/net/unix", SandboxOpenedFile::Error{});
   files->Add("/proc/self/maps", SandboxOpenedFile::Error{});
 
+  (void)dlopen("libgcc_s.so.1", RTLD_GLOBAL|RTLD_LAZY);
   // Finally, start the sandbox.
   SetCurrentProcessSandbox(GetMediaSandboxPolicy(files));
 }
