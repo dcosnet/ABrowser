@@ -180,28 +180,42 @@ fn main() {
     println!("cargo:rerun-if-changed=src/gl.cc");
     let mut build = cc::Build::new();
     build.cpp(true);
+    // clang 23.1.7 (+assertions) hits an LLVM X86 ISel shuffle assertion
+    // compiling the generated shader code - use g++ for this crate
+    build.compiler("/usr/bin/g++");
 
-    let _suppressed_cflags_env_vars = cflags_env_vars()
-        .filter_map(|(key, value)| {
-            // NOTE: Cancels out [the `moz-check` plugin added in
-            // `build/moz.configure/clang_plugin.configure`'s `clang_plugin_flags`
-            // assignment][crossref].
-            //
-            // [crossref]: https://searchfox.org/mozilla-central/rev/f008b9aa2adf2dca6bdd49855b314cb3195f6f27/build/moz.configure/clang_plugin.configure#77-80
-            const MOZ_CHECK_PLUGIN_LOAD_ARGS: &str = "-Xclang -add-plugin -Xclang moz-check";
-
-            let replaced = value
-                .to_str()
-                .filter(|v| v.contains(MOZ_CHECK_PLUGIN_LOAD_ARGS))?
-                .replace(MOZ_CHECK_PLUGIN_LOAD_ARGS, "");
-
-            std::env::set_var(&key, replaced);
-            Some(EnvVarGuard {
-                key,
-                old_value: Some(value),
-            })
-        })
-        .collect::<Vec<_>>();
+    // clang-only flags break the g++ build of this crate: drop clang
+    // diagnostics switches, every -Wno-error=<x> (gcc hard-errors on the ones
+    // it does not know; without -Werror they change nothing), the PGO
+    // -fprofile-* flags (they point at clang .profdata g++ cannot read) and
+    // -mllvm/-Xclang with their argument
+    for (key, value) in cflags_env_vars() {
+        if let Some(v) = value.to_str() {
+            let mut kept: Vec<&str> = Vec::new();
+            let mut skip_next = false;
+            for tok in v.split_whitespace() {
+                if skip_next {
+                    skip_next = false;
+                    continue;
+                }
+                if tok == "-mllvm" || tok == "-Xclang" {
+                    skip_next = true;
+                    continue;
+                }
+                if tok.starts_with("-Wno-error=")
+                    || tok.starts_with("-fprofile-")
+                    || tok.starts_with("-fcrash-diagnostics")
+                    || tok == "-fdiagnostics-absolute-paths"
+                    || tok == "-fcolor-diagnostics"
+                    || tok == "-fno-crash-diagnostics"
+                {
+                    continue;
+                }
+                kept.push(tok);
+            }
+            std::env::set_var(&key, kept.join(" "));
+        }
+    }
 
     if let Ok(tool) = build.try_get_compiler() {
         if tool.is_like_msvc() {
