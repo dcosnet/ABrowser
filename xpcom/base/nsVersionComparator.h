@@ -9,6 +9,7 @@
 #define nsVersionComparator_h_
 
 #include <assert.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #if defined(XP_WIN) && !defined(UPDATER_NO_STRING_GLUE_STL)
