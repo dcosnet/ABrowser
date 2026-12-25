@@ -41,7 +41,7 @@ for v in (
         if flag == "-isystem":
             flags.append("".join(COMPILE_FLAGS[v][idx : idx + 2]))
         elif (
-            flag.startswith(("-g", "-m", "-I", "-isystem", "--sysroot="))
+            (flag.startswith(("-g", "-m", "-I", "-isystem", "--sysroot=")) and not flag.startswith("-mllvm"))
             or flag == "-fPIC"
         ):
             flags.append(flag)
