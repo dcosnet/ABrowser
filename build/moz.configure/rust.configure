@@ -1018,6 +1018,7 @@ rust_lto_eligible = (
     & ~lto.rust_lto
     & ~rust_sancov_flags
     & ~code_coverage
+    & lto.enabled
 )
 
 set_config("RUST_LTO_ELIGIBLE", True, when=rust_lto_eligible)
